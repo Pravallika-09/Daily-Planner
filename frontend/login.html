@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      height: 100vh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: linear-gradient(135deg, #4f46e5, #9333ea);
+    }
+
+    /* Card */
+    .card {
+      width: 340px;
+      padding: 30px;
+
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+      text-align: center;
+      color: white;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    /* Input group */
+    .input-group {
+      position: relative;
+      margin: 18px 0;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+
+      background: rgba(255,255,255,0.2);
+      color: white;
+      font-size: 14px;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      font-size: 13px;
+      color: #ddd;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    /* Floating label */
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: -8px;
+      left: 10px;
+      font-size: 11px;
+      background: #4f46e5;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Button */
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+
+      border: none;
+      border-radius: 10px;
+
+      background: white;
+      color: #4f46e5;
+      font-weight: bold;
+
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e0e7ff;
+      transform: scale(1.03);
+    }
+
+    /* Link */
+    .link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .link span {
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .link span:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Welcome Back 👋</h2>
+
+  <div class="input-group">
+    <input id="username" placeholder=" " />
+    <label>Username</label>
+  </div>
+
+  <div class="input-group">
+    <input id="password" type="password" placeholder=" " />
+    <label>Password</label>
+  </div>
+
+  <button onclick="login()">Login</button>
+
+  <div class="link">
+    Don't have an account? 
+    <span onclick="goSignup()">Sign Up</span>
+  </div>
+
+</div>
+
+<script>
+function login() {
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  const stored = JSON.parse(localStorage.getItem("userData"));
+
+  if (!stored) return alert("No account found");
+
+  if (username === stored.username && password === stored.password) {
+    localStorage.setItem("user", username);
+    window.location = "index.html";
+  } else {
+    alert("Invalid credentials");
+  }
+}
+
+function goSignup() {
+  window.location = "signup.html";
+}
+</script>
+
+</body>
+</html>
